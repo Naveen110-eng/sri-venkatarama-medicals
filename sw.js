@@ -4,7 +4,8 @@ const CACHE_NAME = "sv-medicals-v1";
 const FILES = [
   "./",
   "./index.html",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./offline.html"
 ];
 
 self.addEventListener("install", event => {
@@ -43,6 +44,11 @@ self.addEventListener("fetch", event => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+     .catch(async () => {
+  if (event.request.mode === "navigate") {
+    return await caches.match("./offline.html");
+  }
+  return await caches.match(event.request);
+})
   );
 });
