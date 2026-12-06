@@ -255,6 +255,18 @@ function render(){
   actions.append(add,buy);body.append(title,price,desc,actions);card.append(img,body);list.append(card);
  }
 }
+ // Restore previously saved products when offline
+try {
+  const savedProducts =
+    localStorage.getItem("sv-medicals-products");
+
+  if (savedProducts) {
+    all = JSON.parse(savedProducts);
+    render();
+  }
+} catch (error) {
+  console.warn("Saved products unavailable:", error);
+}
 function addToCart(p){const found=cart.find(x=>x.id===p.id);if(found)found.qty++;else cart.push({id:p.id,name:p.name,price:p.price??null,qty:1});renderCart();$("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);$("openCart").animate?.([{transform:"scale(1)"},{transform:"scale(1.08)"},{transform:"scale(1)"}],{duration:220});}
 function renderCart(){
  const box=$("cartItems");box.replaceChildren();
