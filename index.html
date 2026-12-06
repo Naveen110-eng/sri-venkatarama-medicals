@@ -326,5 +326,12 @@ onSnapshot(collection(db,"products"),snap=>{
  message.textContent="Products could not be loaded. Please check the Firebase connection and Firestore read permissions, or contact the shop on WhatsApp.";
  list.append(message);
 });
+ if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("PWA Service Worker Registered"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
 </script>
 </body></html>
