@@ -1,0 +1,12 @@
+
+{
+  "name": "Sri Venkatarama Medicals & Fancy",
+  "short_name": "SV Medicals",
+  "description": "Sri Venkatarama Medicals, Balaji Nagar, Nellore",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7faf8",
+  "theme_color": "#075e54"
+}
