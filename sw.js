@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "sv-medicals-v1";
+const CACHE_NAME = "sv-medicals-v2";
 
 const FILES = [
   "./",
