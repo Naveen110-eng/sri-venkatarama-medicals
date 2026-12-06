@@ -1,60 +1,125 @@
-PK    }9{]òep  n%  
-   admin.html¥ZënÛFþï§˜ªÝL)êÇI%KY7I/@Òu²¶í#r$1¡8,9´ì•û
-û}…ÅþÝGé“ìwf†É² 
-,‘3gÎý:êé'‘Õu&ØR­’éÑ)}±„§‹IG¤Z<Â×J(ÎÂ%Ï
-¡&RÍ»O;ÕrÊWbÒ¹ŒÅ:“¹ê°P¦J¤ [Ç‘ZN"q‡¢«_ü8UÌ“nòDL„CÅ*Ó
-%sÁÎ¢Uœ²v‘Çìo"}ÏÏùŠ³×"Šq¢8íè£ÓB]Ó÷ÃÍL^u‹øŸqºÍd‰¼‹•íLF×›Ïq:êg<|¿Èe™F£OçæOçÇ¡Ld>útØ4Fã9X
-gWì, {~ÁÓ¢[ˆ<žo%³MCÿé“ùÉS‹a½Œ•g<ŠˆƒÁS xü—m°ÎyúWFìÑÓÇýìjlù^*Yë3¢
-ROEÒ&fÐÁFœ+dGìÓ(_ˆ¡Ýèæ<ŠËb48‘
-çpXS„F”’+ÍÝöh9Ø¸¤4Ñ†õ·ËáÆêe0|4{ôx¬J%¢jñääÉ“h$á3pÅE–ðëÑ,‘á{­ÁîZÄ‹¥‚’¨B: ÖgZ¼8ÍJå"¡ò•¸‚qß
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store Admin | Sri Venkatarama Medicals &amp; Fancy</title>
+  <style>
+    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#171b1a;color:#f4f7f5;font:16px Arial,sans-serif}header{background:#064b3d;padding:24px}header h1{margin:0 0 8px;font-size:25px}main{max-width:850px;margin:28px auto;padding:20px}.panel{background:#242a28;border:1px solid #46514c;border-radius:16px;padding:24px;margin:18px 0}h2{color:#b6ead7}button,input,textarea{font:inherit;padding:12px;border-radius:8px;border:1px solid #65736c}input,textarea{display:block;width:100%;margin:8px 0 16px;background:#101513;color:white}button{background:#08745c;color:white;border:0;cursor:pointer;margin:6px 6px 6px 0}.secondary{background:#4b5651}.hidden{display:none}.status{white-space:pre-wrap;color:#b6ead7}article{padding:12px;border-bottom:1px solid #46514c}
+  </style>
+</head>
+<body>
+  <header><h1>Sri Venkatarama Medicals &amp; Fancy – Admin</h1><div>Only authorised store admin</div></header>
+  <main>
+    <section class="panel" id="loginBox">
+      <h2>Admin Login</h2><p>Sign in using the authorised Google account.</p>
+      <button id="loginBtn">Sign in with Google</button><div class="status" id="status"></div>
+    </section>
+    <section class="panel hidden" id="adminBox">
+      <h2>Product management</h2><p id="who"></p><button class="secondary" id="logoutBtn">Sign out</button>
+      <form id="productForm">
+        <label for="name">Product name</label><input id="name" required>
+        <label for="price">Price (₹)</label><input id="price" type="number" min="0" step="0.01" required>
+        <label for="category">Category</label><input id="category" placeholder="e.g. Pain relief">
+        <label for="description">Description</label><textarea id="description" rows="3"></textarea>
+        <label for="imageUrl">Image URL (optional)</label><input id="imageUrl" type="url">
+        <button type="submit">Add product</button>
+      </form>
+      <div class="status" id="adminStatus"></div><h2>Existing products</h2><div id="products">Loading…</div>
+    </section>
+  </main>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { firebaseConfig, adminEmail } from "./firebase-config.js";
 
-úý¿4j$®n
-Î¢0:Þú
-€jóÅéSÛ£3|©»4,=!‚™J?dIKµ€J›;¦u}Kè°Ì
- ÊdŒÈ+õÃFƒcm`p0‚âø,ZeÆÃX]‚“êàšC€ Bü‰|‡ÓÙ£áÉ@lƒ\®kÅ/ò8ÓGW‰V”èB’r•Âæ9ÃßxÁ3Í.(C¸ÕfG„ZÆÊ=M‹G"OÆ¥y"®ÆïÊBÅóë®
-ïQîEw&ÔZˆÔP"'çI¼H»D­…‚Ô âË8ŠDZsžÊ²Š«²Ø´•Dv·Îfm£­ÒÕ´FYŽ4‚ÀÚ}š-¥’ç¹ ¬³ƒvlÝé˜x±Æ7/rö~×ÇjD"ð8ýè¸j‚×°Iï·sÊöè¯+ä)î6qÒ ¨·Ñf»ÓRÛíÑiÏæ³ÓžM¸”ÀðÅ—,LxQL: Ü™ž. Ó»’#{À¾âixÍþøíß&“Û`J8¦ß§É5åœ¥ÌãBD¬Ðé– 0Ÿ;IÕHÐ¬½¦T‡ÅÑ¤“Hèã\¿ƒ­áÔäîW´
-ºÃéiVÒI¤3½€c0€”\©¥h3ôµ”‹+a•ªà´—MOg%ü2­° tZ„tëX-íñÓž9¢en`/´£u*DÆï:ÓÁY}$âÅr&yÕ Œ÷’*è‚Vä×g×"	åJt¦ç¹ŒÊP±×<å
-±BhhØ}½œEË|á³2‹àX@ÑÄ«ÌY.VòR°2å—<N(uÔà;/gI\,Eƒ‚ñ,<gÐé8#€­Å¬@$iÅj.æ2_iží¹¯ðn„a§:Á×2P}gO{fõTgq}’6:`ï×2ÎÁ Ü>é%¿óE¿Ãàç¡X"+ŠÍD°Øßy•ìKžÔ„ZÚDˆØU½<µL<‡22¿n1`
-ˆæ äªa`z*3ÃúÏå
-¶¹6§mƒÝ© ¾)jEx„‰¤o)ÝÚ»(‘
-qwl“€ŒçH1ì ‘ÄbÞÀô÷µÛíË{Nvgîÿú¯w@ãÚ+:Œ:6¨¿\ÍDÞa»I 
-/”Èðô ‡”?ö;mªíGCç…(Â<Ö|Ö¤«Zj" ¶™ûûv¾@<«ÊY„ö0Nt¨Uˆz˜Îæ:m…K)
-Áæ¹\Ñj*Ø‚'‰€ý-(BäwUK;„æ«8©54×ÏÈ)"C;¯Š½‡•ïÅ«EsÊ– '€¼Ð6jbÊ2˜Y ‹àV~3~ÉwOðä¨$a3W¥®+bVðK<éì¥ãÔ
-ØWðå‡¨%ÇÈ
-"Áâ‚¥á(D$¢€½gÅ
-úñÁ	…|EXKZ‡z¥íïÀá$8FÇÞþðŠ¹Æ?yrÐëHŽ·yR©µ¤Ç³/•ÊŠQ¯A¥ÉÛœ.ÊÙ*V&•“,McÖê,þDf£cAŠäeDˆu)Åv«@ŸôŸ<>	ÇíF¡ƒÔBgRÀ>ÉªPŽ¼·xèLÚ#0]ªµU‚*d“«­¤…)”9Ý4uö¼ê•äÔ²Õéýß~ß-\ 5dkŸ,ëãñ'³“c[CÔ’¿jì—I	Vã+°€ˆšÅ+õØÆŽsðé³,Ûš°­a½^ 
-ÒWÝÞÜ:ö»¢7è ƒã`P/uQ³‚wEg\c^u†îÀ7…¡³ËÞæ`úÛôGÎ¹ÌÊÌ—)m“Äó%µÎ‘ù¾TŠ#à¼ÅÅ¦n|ôoíˆ=õ
-ú¦pÓS„D`Ÿð'Ó‹”gbÈÿµD&óuoùå5¡üRäoâPòÕŸRß¼âk—ãjÿ¹LçñÂ×íÞËRrE+hP„ÆœÇs¡¨˜ìØÝÅçù¤£‰µ”
-pÏf“¶šôb…ï³	¼r
-•”Ô€{™èÖèËëo#7Ž ½éx„ÃOÒ‰­òúÉO¿øÀ˜™ÕÂæçsJL/Ð O:àú3×Ñížã2
-Ñô¼Ÿðâ:
-]o2Ý¨üzÃi¼b{îã’~*Öì¶«¹ž·E‹.]ám*ô&!€•´çö®C°blºÝŽn;¤!RÂâ`åˆÅs—žÙƒ Œ¾A6y(ùJ®EþÏ“Ic¯Ý-(XÅŽîÀÁŽþWq¡ø£ë˜žÕñÆ€«;Ú0ÓVîBÚþuO8çG³ì3çó†ß1˜€ d>\V´‘—wµË»M´¸ÑÌw*«:^®¢9€IÏ”ã;Ôh8žçÐVíE ×)‚Ï\¸‘»‰£QÄ‘šadVÜõ¶ž7ÎE
-Œº3Ã‚/&SÈ¥3ë]&#¾·")ÄÆHD"z6ƒhÃiÁîÔã-ußa–[únQ»×·œ7K”þÝ©jZª	¬·f»À!ÙŽ¶ 6/Sm ¶£ ˆl‚s&¯&¢0 _qŠ&ù›7¯_MB^?©çÓztû¶Ëëw²D²ºÞ]
-Vr¡Ê<Ý5ã
-x~É^™
-ËJ4©s„q
-›&`€ø¼EF©ßÑµ£f˜¸³gãt.?p¼†-T.‘gî‚6Û8`vÄÌš}Z¨¨
-û ]
-Óf]xÇ®ïbíÔó¹Ãþ÷D›ºõæ`0p>·o#ÇL
-Ú¨´BY¯‚šÓÈ5ÌûšHKv®}¡øXUQN¾Ö´ '¨¶€èD³¸ã"Ô¥Ùõ*OSŠF³®87kF)ý0] í‘eæ
-ÍÑ[;Ä_èÚl6ÚÔmtÚV;•‰U*êäzv‰Tì[0-v#ÒÙÛ&âZ’ÁË«ú–o—1‚|
-9à’'¥°®vsc¶à­ÊM°{kæ¥ Àí(­#ú½Âfòl½5`Qµþ5<QO
-X#nñrUP9Ej³­‹ã=kÀFNÅJ5žÕÈª¼Ò ë2ÛžÈˆBNˆñ jpÛÜÃþt!í˜ŒþA`œ­æ†‘ýÔ{5fŠxa
-P
-·qÅiÍw
-ýñ:N#¹ R¿7ÒÝÐÕaßŸ‰%¿Œe>rŠ•”jégÙG]ù&)¡ïfv2¸]sÛþDÑ.ÕºärÀõxÇZÚL|œ)•Çˆ;”1XÅñ>l­ßñúÝý>¨bƒ@Íh¶Ò±êl»jôËKìR!¦«Ñ6u|ÝVEî
-&{Gi­xüÔÿeL^=SÈlM¤•€æ£P0—
-hb6<9²Õ9&tLìöòŠ§vøÖ§[ŠÜKj«ii`ºA˜ú ýá±þØ'aïPj:÷
-j°4è³×_~A£ä\ñ©A&Ðô«îõÌ<5Áˆ:±Š¬êðj¡|K˜ÎKû°UõÔ?¾æ¸Ð³¸ÿñI¿g^ù•Kçì‡x2WúžÆhÃ_.ùÝ¥ÌlCbó`pMjô_?êÁ¸¡õPóäÕ‡Ù{N€ú˜æÎÅœ£}ó
-¼©uŒr¾6zÁA¿mÎüŠEÔáNìž	í·?¼ªüì]&ŽßN†æ |…àm›6=öñŸ*¥å˜+åäxØRô}\|L›S+Z“1mÍ}ÊnÓ{¨ùñª.é^uï°Vl½Gãæ¬Vz‹A¿MUžTmÛ²»4}üÔÜR÷S£î*,õå¡nÌéPIÉž/DÀö¶ŽTs÷QAÊØí”O¼ÊÌ¨£wmª w— ¶mZä¹ÌuD[qŸË2‰ôpB	ÂŒ$F }y³Dqêô@Ú¬‚U&Šz©&ÓÐ×YQDgâ±žmn8x«¾e4 Lèt#ºÀ…«¾sänåÖz.×÷=a™c<Ro±`³;íÝÜ4Sïî$þÉ=Cz]$šÒWýò;Qy)î¯bh<PÔÿøíwÒ7]^Ô©UßáF°Éä€}Ôç•[Í–5èƒ Ÿôþaº³Ÿ{?÷z1ˆªÙ÷<µÌåšQÊ~I­‹IiS@3‚}óæÍù…­*huÞ í¡jÐ&·òæ¦&tsãÚ~åÙnÙjùÉ…7ÔôŽöza+œ_µ½£Ý†Ø7CÑ~Óûì;ý;‰»¿îô]R«éíµÄ½ŠQÝð_ŠYÏ^÷Egj´wçz[«~+©gîêûA7¢¿ö5ˆo!ƒ8ò|’_«ƒXfÎš+Æ{®Q6t
-‚ƒ~}r€-µÕ<ÞïÕ3æw
-úÅ¢žçÍµ‚½ËsÝ´ßH;ÔS,@ëk²#t>)²Ýõæ@xÌ9DßA&~[¯Ò6›úÊ‚Ø¡ŽÑ`Lþò¹óÌ©ã¯¹ø«¯e #Õ{ãæ¶Ï$³æŽh»µ÷‹²l·ç”÷ö®ŠN{Æ¡èÝþŠß3ÿwÕÿPK    }9{]wŽ„—n  e  
-   README.txt]SKnÛ0Ýës€šAúGvJì&Füƒ­´@w´8’˜R•¤¸«Þ¡7ìI:¤ÛÍJ„8Ã7ó>»í¾ÎV÷y‘oóeËÙt~“/vð÷÷È§Ëù
-6wëb
-›Å:Ÿògš³,+íÁagd‰-Ú RµÚŠ&´†Êƒ„®!‹%µ]ÐneÐéò :‘ÍÄ‡Þ£‡Ð x4XT±/H«À âÐ´M5ø¬}Ð¶†/š/â-tŽT_PTöÃ ~€zp&Á(â'Vëz©o/ù°ãæ8O„I–ïó³çžýÚÈ_}W;©PdÙ|µ+òÅâ*»0¥'kHªÔ‹ÏÁI†‘ïóÈÞ
-˜[8PïàV‡»~i"¯ðð¨ÃW«œˆÙ;7†J\Yjs1S¼ÿ¾¬ÈÞ
-Ø¤ƒ4æôHI6ÄåŸthRs$×`Àã
-UÃŒŸþƒüÀÔ¶ŒQ6ÒÖQJ/´’Iß;iËFd|“\SÑq«‹»~o´oÞÄ.{Z0@÷B²ÃŠ%ã§>	ØéÚFIÓÊ>4ä´gõ‡¶[¢Úðÿ²¤Þ‘}+M5ÊŸ,"ƒÓxŽÊQ;ðžœ 53„îpt`”q¹Yo‹|U\e¸Gì 
-1až*]‹Gÿâ5/[<“ŽW7ŠmÌö:§o)	dÍí¢dÝ|Ú^pÅ™ÜÚ*|sbJu ¥=Kz_â’vŠ¿O†¯4ufñÉÙ]§ƒKXêëS Œfu‡)JRxž»DœõyäøÙ‰£È˜‡d‚@F:^…Áü«}ä8ÀÞ1‘è0&™EáÐ‰ìPK    }9{]òep  n%  
-           ¤    admin.htmlPK    }9{]wŽ„—n  e  
-           ¤˜  README.txtPK      p   .    
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    const loginBox = document.getElementById("loginBox");
+    const adminBox = document.getElementById("adminBox");
+    const status = document.getElementById("status");
+    const adminStatus = document.getElementById("adminStatus");
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      status.textContent = "Opening Google sign-in…";
+      try { await signInWithPopup(auth, provider); }
+      catch (error) { status.textContent = `Login failed: ${error.code || "error"} — ${error.message}`; }
+    });
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        loginBox.classList.remove("hidden");
+        adminBox.classList.add("hidden");
+        return;
+      }
+      if ((user.email || "").toLowerCase() !== adminEmail.toLowerCase()) {
+        await signOut(auth);
+        status.textContent = "Access denied: this Google account is not authorised.";
+        return;
+      }
+      loginBox.classList.add("hidden");
+      adminBox.classList.remove("hidden");
+      document.getElementById("who").textContent = `Signed in as ${user.email}`;
+      await loadProducts();
+    });
+
+    document.getElementById("productForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      adminStatus.textContent = "Saving…";
+      try {
+        await addDoc(collection(db, "products"), {
+          name: document.getElementById("name").value.trim(),
+          price: Number(document.getElementById("price").value),
+          category: document.getElementById("category").value.trim(),
+          description: document.getElementById("description").value.trim(),
+          imageUrl: document.getElementById("imageUrl").value.trim(),
+          active: true,
+          createdAt: serverTimestamp()
+        });
+        event.target.reset();
+        adminStatus.textContent = "Product added.";
+        await loadProducts();
+      } catch (error) {
+        adminStatus.textContent = `Save failed: ${error.code || "error"} — ${error.message}`;
+      }
+    });
+
+    async function loadProducts() {
+      const root = document.getElementById("products");
+      root.textContent = "Loading…";
+      try {
+        const snapshot = await getDocs(query(collection(db, "products"), orderBy("createdAt", "desc")));
+        root.replaceChildren();
+        if (snapshot.empty) { root.textContent = "No products yet."; return; }
+        snapshot.forEach(productDoc => {
+          const product = productDoc.data();
+          const row = document.createElement("article");
+          const title = document.createElement("strong");
+          title.textContent = product.name || "Unnamed product";
+          const detail = document.createElement("div");
+          detail.textContent = `₹${product.price ?? "—"} · ${product.category || "Uncategorised"}`;
+          const toggle = document.createElement("button");
+          toggle.className = "secondary";
+          toggle.textContent = product.active === false ? "Enable" : "Disable";
+          toggle.addEventListener("click", async () => {
+            try {
+              await updateDoc(doc(db, "products", productDoc.id), { active: product.active === false });
+              await loadProducts();
+            } catch (error) {
+              adminStatus.textContent = `Update failed: ${error.code || "error"} — ${error.message}`;
+            }
+          });
+          row.append(title, detail, toggle);
+          root.append(row);
+        });
+      } catch (error) {
+        root.textContent = `Could not load products: ${error.code || "error"} — ${error.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
