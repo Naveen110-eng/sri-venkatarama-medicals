@@ -328,7 +328,33 @@ onSnapshot(collection(db,"products"),snap=>{
 });
  if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
+    if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration =
+        await navigator.serviceWorker.register("./sw.js");
+
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+
+        worker.addEventListener("statechange", () => {
+          if (
+            worker.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+            if (confirm("New app update available. Reload now?")) {
+              window.location.reload();
+            }
+          }
+        });
+      });
+
+      registration.update();
+    } catch (error) {
+      console.error("Service Worker Error:", error);
+    }
+  });
+}
       .then(() => console.log("PWA Service Worker Registered"))
       .catch(error => console.error("Service Worker Error:", error));
   });
