@@ -326,7 +326,6 @@ onSnapshot(collection(db,"products"),snap=>{
  message.textContent="Products could not be loaded. Please check the Firebase connection and Firestore read permissions, or contact the shop on WhatsApp.";
  list.append(message);
 });
- if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
