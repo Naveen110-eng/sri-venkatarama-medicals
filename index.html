@@ -380,46 +380,46 @@ onSnapshot(collection(db,"products"),snap=>{
 </script>
  
 <script>
-if (!navigator.onLine) {
-  try {
-    const saved = localStorage.getItem("sv-medicals-products");
-    const products = saved ? JSON.parse(saved) : [];
-    const list = document.getElementById("productsList");
+try {
+  const saved = localStorage.getItem("sv-medicals-products");
+  const products = saved ? JSON.parse(saved) : [];
+  const list = document.getElementById("productsList");
 
-    if (list && products.length) {
-      list.replaceChildren();
+  if (list && products.length) {
+    list.replaceChildren();
 
-      const notice = document.createElement("div");
-      notice.className = "empty";
-      notice.textContent = "You’re Offline — Showing saved products.";
-      list.appendChild(notice);
+    const notice = document.createElement("div");
+    notice.className = "empty";
+    notice.textContent = "Saved Products — Offline Ready";
+    list.appendChild(notice);
 
-      products.forEach(p => {
-        const card = document.createElement("article");
-        card.className = "product";
+    products.forEach(p => {
+      const card = document.createElement("article");
+      card.className = "product";
 
-        const body = document.createElement("div");
-        body.className = "pbody";
+      const body = document.createElement("div");
+      body.className = "pbody";
 
-        const name = document.createElement("h3");
-        name.textContent = p.name || "Product";
+      const name = document.createElement("h3");
+      name.textContent = p.name || "Product";
 
-        const price = document.createElement("div");
-        price.className = "price";
-        price.textContent = p.price ? "₹" + p.price : "Price on request";
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = p.price != null
+        ? "₹" + p.price
+        : "Price on request";
 
-        const desc = document.createElement("p");
-        desc.className = "muted";
-        desc.textContent = p.description || p.category || "";
+      const desc = document.createElement("p");
+      desc.className = "muted";
+      desc.textContent = p.description || p.category || "";
 
-        body.append(name, price, desc);
-        card.appendChild(body);
-        list.appendChild(card);
-      });
-    }
-  } catch (error) {
-    console.warn("Offline products unavailable:", error);
+      body.append(name, price, desc);
+      card.appendChild(body);
+      list.appendChild(card);
+    });
   }
+} catch (error) {
+  console.warn("Offline products unavailable:", error);
 }
 </script>
 </body>
