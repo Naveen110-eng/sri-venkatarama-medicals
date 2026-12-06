@@ -332,6 +332,14 @@ onSnapshot(collection(db,"products"),snap=>{
    const time=v=>v?.toMillis?.() ?? (typeof v==="string" ? Date.parse(v) : 0) ?? 0;
    return time(b.createdAt)-time(a.createdAt);
   });
+ try {
+  localStorage.setItem(
+    "sv-medicals-products",
+    JSON.stringify(all)
+  );
+} catch (error) {
+  console.warn("Could not save offline products:", error);
+}
  render();
 },err=>{
  console.error("Firebase products listener failed:",err);
