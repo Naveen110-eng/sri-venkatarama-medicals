@@ -45,8 +45,10 @@ self.addEventListener("fetch", event => {
         return response;
       })
      .catch(async () => {
-  if (event.request.mode === "navigate") {
-    return await caches.match("./offline.html");
+ if (event.request.mode === "navigate") {
+  return await caches.match("./index.html")
+    || await caches.match("./offline.html");
+}
   }
   return await caches.match(event.request);
 })
