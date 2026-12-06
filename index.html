@@ -341,14 +341,19 @@ onSnapshot(collection(db,"products"),snap=>{
   console.warn("Could not save offline products:", error);
 }
  render();
-},err=>{
- console.error("Firebase products listener failed:",err);
- list.replaceChildren();
- const message=document.createElement("div");
- message.className="empty";
- message.textContent="Products could not be loaded. Please check the Firebase connection and Firestore read permissions, or contact the shop on WhatsApp.";
- list.append(message);
+}, err => {
+  console.warn("Firebase unavailable. Loading saved products:", err);
+
+  try {
+    const saved = localStorage.getItem("sv-medicals-products");
+    all = saved ? JSON.parse(saved) : [];
+    render();
+  } catch (error) {
+    console.error("Saved products could not be loaded:", error);
+    list.textContent = "Products unavailable. Please contact the store.";
+  }
 });
+
    if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
