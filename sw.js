@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "sv-medicals-v3";
+const CACHE_NAME = "sv-medicals-v4";
 
 const FILES = [
   "./",
@@ -31,7 +31,6 @@ self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
-
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
@@ -44,13 +43,12 @@ self.addEventListener("fetch", event => {
         }
         return response;
       })
-     .catch(async () => {
- if (event.request.mode === "navigate") {
-  return await caches.match("./index.html")
-    || await caches.match("./offline.html");
-}
-  }
-  return await caches.match(event.request);
-})
+      .catch(async () => {
+        if (event.request.mode === "navigate") {
+          return await caches.match("./index.html")
+            || await caches.match("./offline.html");
+        }
+        return await caches.match(event.request);
+      })
   );
 });
