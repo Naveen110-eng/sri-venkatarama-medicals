@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#075e54"/>
+  <path d="M216 100h80v116h116v80H296v116h-80V296H100v-80h116z" fill="white"/>
+  <text x="256" y="455" text-anchor="middle" font-size="42" font-weight="bold" fill="white">SV MEDICALS</text>
+</svg>
