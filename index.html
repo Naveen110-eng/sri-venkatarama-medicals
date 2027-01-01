@@ -128,6 +128,26 @@ footer{background:linear-gradient(130deg,#062f2c,#07584b 60%,#087f68);color:#fff
 .bot-form button{border:0;border-radius:10px;background:#087f68;color:white;padding:0 14px;font-weight:800}
 @media(max-width:700px){.medicine-grid{grid-template-columns:1fr}.bot-launch{bottom:76px}.bot-panel{bottom:132px}}
 
+
+/* Store information and policy pages */
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 18px rgba(7,63,56,.04)}
+.info-card h3{margin:0 0 8px;color:var(--deep);font-size:17px}
+.info-card p{margin:0;color:var(--muted)}
+.policy-section{padding:34px 0;border-bottom:1px solid var(--line)}
+.policy-section h2{margin:0 0 10px;color:var(--deep)}
+.policy-section p,.policy-section li{color:var(--muted)}
+.policy-section ul{padding-left:22px}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px}
+.footer-links a{color:#e9fff6;text-decoration:none;font-size:13px}
+.footer-links a:hover{text-decoration:underline}
+@media(max-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.info-grid{grid-template-columns:1fr}}
+
+
+.billing-card label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--deep)}.billing-card input,.billing-card select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;min-width:0}.billing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.billing-grid:first-child{grid-template-columns:2fr 1fr}.billing-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.billing-actions button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:800}.bill-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}.bill-table th,.bill-table td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.bill-table button{border:0;background:#fee;color:#900;border-radius:6px;padding:5px 8px}.bill-total{text-align:right;font-size:18px;margin:18px 0}.bill-total strong{color:var(--deep)}@media(max-width:600px){.billing-grid,.billing-grid:first-child{grid-template-columns:1fr 1fr}.billing-grid label:first-child{grid-column:1/-1}}
+@media print{body *{visibility:hidden!important}#receiptPrint,#receiptPrint *{visibility:visible!important}#receiptPrint{display:block!important;position:absolute;left:0;top:0;width:58mm;padding:2mm;color:#000;background:#fff;font:11px/1.35 Arial,sans-serif}#receiptPrint h2{font-size:14px;text-align:center;margin:0 0 4px}#receiptPrint p{margin:2px 0}#receiptPrint table{width:100%;border-collapse:collapse;font-size:10px}#receiptPrint td,#receiptPrint th{padding:3px 0;border-bottom:1px dashed #777;text-align:left}#receiptPrint .r{text-align:right}#receiptPrint .grand{font-weight:bold;font-size:13px;text-align:right;margin-top:6px}.no-print{display:none!important}@page{size:58mm auto;margin:0}}
+
 </style>
  
 <script type="application/ld+json">
@@ -154,12 +174,12 @@ footer{background:linear-gradient(130deg,#062f2c,#07584b 60%,#087f68);color:#fff
 <div class="shop-banner"><div class="container banner-inner"><div class="banner-title"><div class="banner-mark">✚</div><div><h1>Sri Venkatarama Medicals & Fancy</h1><p>Your trusted neighbourhood store · Balaji Nagar, Nellore</p></div></div><div class="banner-pill">CARE · WELLNESS · EVERYDAY NEEDS</div></div></div>
 <header><div class="container head">
 <a class="brand" href="#"><span class="logo">+</span><span><strong>Sri Venkatarama Medicals & Fancy</strong><small>Care, wellness & everyday essentials</small></span></a>
-<nav><a href="#products">Shop</a><a href="#brands">Brands</a><a href="#medicine-info">Tablet Uses</a><a href="#offers">Offers</a><a href="#payment">Pay UPI</a><a href="#contact">Contact</a></nav>
+<nav><a href="#home">Home</a><a href="#products">Shop</a><a href="#billing">Billing</a><a href="#brands">Brands</a><a href="#medicine-info">Tablet Uses</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 <button class="cart-button" id="openCart">Cart <span class="cart-count" id="cartCount">0</span></button>
 </div></header>
 
 <main>
-<div class="hero"><div class="container hero-grid">
+<div class="hero" id="home"><div class="container hero-grid">
 <div><div class="eyebrow">Your neighbourhood medical store</div><h1>Everyday care, made easier.</h1><p>Explore medicines, surgical essentials and fancy items from your trusted local store in Balaji Nagar, Nellore.</p>
 <div class="hero-actions"><a class="primary" href="#products">Explore Products</a><a class="secondary" href="https://wa.me/919502363658" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
 <div class="hero-art"><span>WELCOME TO YOUR LOCAL STORE</span><strong>Health essentials with friendly local service.</strong><span>Call / WhatsApp · 95023 63658</span></div>
@@ -218,12 +238,67 @@ footer{background:linear-gradient(130deg,#062f2c,#07584b 60%,#087f68);color:#fff
 <div class="note">Medicine enquiries are subject to stock and applicable prescription requirements. Please confirm the product, strength, pack size and price with the pharmacist before purchase. This website does not process online payments.</div>
 </div></section>
 
+<section id="billing"><div class="container"><div class="section-head"><div><h2>Store Billing</h2><p>Create a customer receipt · No GST</p></div></div>
+<div class="info-card billing-card"><div class="billing-grid"><label>Customer name (optional)<input id="billCustomer" placeholder="Customer name"></label><label>Payment method<select id="billPayment"><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select></label></div>
+<div class="billing-grid"><label>Product / item<input id="billItem" placeholder="Product name"></label><label>Qty<input id="billQty" type="number" min="1" step="1" value="1"></label><label>Unit price (₹)<input id="billPrice" type="number" min="0" step="0.01" placeholder="0.00"></label></div>
+<div class="billing-actions"><button class="primary" type="button" id="addBillItem">Add item</button><button class="secondary" type="button" id="clearBill">Clear bill</button></div>
+<div class="table-wrap"><table class="bill-table"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr></thead><tbody id="billRows"><tr><td colspan="5">No items added.</td></tr></tbody></table></div>
+<div class="bill-total">Total: <strong id="billTotal">₹0.00</strong></div><div class="billing-actions"><button class="primary" type="button" id="previewBill">Preview bill</button><button class="secondary" type="button" id="printBill">Print bill (58mm / normal printer)</button></div>
+<p class="muted" style="font-size:12px">This basic billing tool creates a receipt on this device. Bill numbers are generated automatically using this browser's local storage; they are not synchronised between phones or laptops. Keep your own sales records and verify all entries before issuing a receipt.</p></div></div></section>
 <section id="contact"><div class="container"><div class="section-head"><div><h2>Visit Our Store</h2><p>We’re happy to help with your enquiry.</p></div></div>
 <div class="contact-grid"><div class="contact-card"><h3>Sri Venkatarama Medicals & Fancy</h3><p class="muted">Balaji Nagar, Nellore, Andhra Pradesh</p><p><b>Phone:</b> <a href="tel:+919502363658">9502363658</a></p><a class="primary" href="https://www.google.com/maps/search/?api=1&query=Sri+Venkatarama+Medicals+Balaji+Nagar+Nellore" target="_blank" rel="noopener">Get Directions</a></div>
 <div class="contact-card"><h3>Need help?</h3><p class="muted">Send your product enquiry or cart list to our store on WhatsApp. We’ll confirm availability and price.</p><a class="primary" href="https://wa.me/919502363658" target="_blank" rel="noopener">WhatsApp the Store</a></div></div>
 </div></section>
+
+<section id="about" class="policy-section"><div class="container">
+  <div class="section-head"><div><h2>About Our Store</h2><p>Local healthcare essentials in Balaji Nagar, Nellore</p></div></div>
+  <div class="info-card"><h3>Sri Venkatarama Medicals & Fancy</h3><p>We help customers enquire about medicines, surgical essentials and fancy items. Product availability, exact pack details and prices are confirmed by the store. Visit us in Balaji Nagar, Nellore, or contact the store before visiting.</p></div>
+</div></section>
+
+<section id="faq" class="policy-section"><div class="container">
+  <div class="section-head"><div><h2>Frequently Asked Questions</h2><p>Quick help for shopping and enquiries</p></div></div>
+  <div class="info-grid">
+    <article class="info-card"><h3>How do I check availability?</h3><p>Search the product on this website or send an enquiry through WhatsApp. The store will confirm current stock.</p></article>
+    <article class="info-card"><h3>Are displayed prices final?</h3><p>Please confirm the current price, strength and pack size with the store before purchase.</p></article>
+    <article class="info-card"><h3>Can I order online?</h3><p>You can send an enquiry through WhatsApp. This website does not confirm orders or process online payments.</p></article>
+    <article class="info-card"><h3>How do I pay?</h3><p>You may scan the UPI QR code shown on this website. Verify the payee and amount in your UPI app before authorising payment.</p></article>
+    <article class="info-card"><h3>Can I get medicine advice here?</h3><p>No. This website is for store and product information, not diagnosis, prescriptions or dosage advice. Please consult a registered medical practitioner.</p></article>
+    <article class="info-card"><h3>Where is the store?</h3><p>Balaji Nagar, Nellore, Andhra Pradesh. Use the Contact section for directions and phone details.</p></article>
+  </div>
+</div></section>
+
+<section id="prescription" class="policy-section"><div class="container">
+  <div class="section-head"><div><h2>Prescription & Medicine Safety</h2><p>Responsible medicine enquiries</p></div></div>
+  <div class="info-card"><p>Prescription-only medicines will be supplied only against a valid prescription wherever required by law. A product listing or general medicine information on this website is not a recommendation to start, stop or change treatment. Always check the exact medicine name, strength, dosage form and pack with the pharmacist, and follow your prescriber's instructions. Do not share sensitive medical information through public comments or unsecured channels.</p></div>
+</div></section>
+
+<section id="delivery" class="policy-section"><div class="container">
+  <div class="section-head"><div><h2>Orders & Delivery Information</h2><p>Confirm arrangements directly with the store</p></div></div>
+  <div class="info-card"><p>This website supports product enquiries; it does not create a confirmed order or promise home delivery. Please contact the store to ask whether pickup or delivery is available for your location, and confirm stock, charges and estimated timing before making arrangements.</p></div>
+</div></section>
+
+<section id="returns" class="policy-section"><div class="container">
+  <div class="section-head"><div><h2>Returns & Refund Enquiries</h2><p>Ask the store before purchase</p></div></div>
+  <div class="info-card"><p>Return or exchange eligibility can depend on the product type, packaging, storage requirements and applicable law. Contact the store with your bill and product details before returning anything. Do not return temperature-sensitive or medicine products without first speaking to the pharmacist. Any refund, if applicable, will be discussed and handled directly by the store.</p></div>
+</div></section>
+
+<section id="privacy" class="policy-section"><div class="container">
+  <div class="section-head"><div><h2>Privacy Notice</h2><p>Information you choose to share</p></div></div>
+  <div class="info-card"><p>You can browse the public product and store information without creating a website account. If you contact the store by phone or WhatsApp, the information you send is shared with the store and handled through those services. Avoid sending passwords, payment PINs, OTPs or unnecessary sensitive health information. Third-party services such as Google, Firebase and WhatsApp may process data under their own privacy terms. Contact the store if you have a question about information you have shared directly with it.</p></div>
+</div></section>
+
+<section id="terms" class="policy-section"><div class="container">
+  <div class="section-head"><div><h2>Website Terms of Use</h2><p>Using this website responsibly</p></div></div>
+  <div class="info-card"><ul><li>Website content is provided for general store, product and contact information.</li><li>Stock, prices, offers and product details may change; confirm them with the store before purchase.</li><li>Submitting a cart or WhatsApp message is an enquiry, not an accepted order.</li><li>Use the website lawfully and do not attempt to disrupt its operation or access restricted administration features.</li><li>Medicine supply is subject to applicable laws and prescription requirements.</li></ul></div>
+</div></section>
+
+<section id="disclaimer" class="policy-section"><div class="container">
+  <div class="section-head"><div><h2>Medical & Website Disclaimer</h2><p>Important information</p></div></div>
+  <div class="info-card"><p>Information on this website is for general awareness and store assistance only. It is not medical advice and must not be used for self-diagnosis or self-medication. Medicine brands may have different variants and strengths. Consult a registered medical practitioner for diagnosis and treatment, and ask a pharmacist about product-specific information. The store must confirm product availability and current prices. UPI payments are not automatically verified by this website; check the payee and amount in your payment app.</p></div>
+</div></section>
+
 </main>
-<footer><div class="container"><div class="footer-top"><div class="footer-col"><div class="footer-brand">✚ Sri Venkatarama<br>Medicals & Fancy<span>YOUR NEIGHBOURHOOD CARE PARTNER</span></div><p>Everyday healthcare essentials and friendly local service in Balaji Nagar, Nellore.</p></div><div class="footer-col"><h4>Visit Us</h4><p>Balaji Nagar, Nellore</p><p>Andhra Pradesh, India</p><a href="https://www.google.com/maps/search/?api=1&query=Sri+Venkatarama+Medicals+Balaji+Nagar+Nellore" target="_blank" rel="noopener">Get store directions ↗</a></div><div class="footer-col"><h4>Get in Touch</h4><p>Phone: 9502363658</p><a href="https://wa.me/919502363658" target="_blank" rel="noopener">WhatsApp the Store ↗</a><p>Thank you for shopping local.</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> Sri Venkatarama Medicals & Fancy</span><span>Care with trust · Service with a smile</span></div></div></footer>
+<footer><div class="container"><div class="footer-top"><div class="footer-col"><div class="footer-brand">✚ Sri Venkatarama<br>Medicals & Fancy<span>YOUR NEIGHBOURHOOD CARE PARTNER</span></div><p>Everyday healthcare essentials and friendly local service in Balaji Nagar, Nellore.</p></div><div class="footer-col"><h4>Visit Us</h4><p>Balaji Nagar, Nellore</p><p>Andhra Pradesh, India</p><a href="https://www.google.com/maps/search/?api=1&query=Sri+Venkatarama+Medicals+Balaji+Nagar+Nellore" target="_blank" rel="noopener">Get store directions ↗</a></div><div class="footer-col"><h4>Get in Touch</h4><p>Phone: 9502363658</p><a href="https://wa.me/919502363658" target="_blank" rel="noopener">WhatsApp the Store ↗</a><p>Thank you for shopping local.</p></div></div><div class="footer-links"><a href="#home">Home</a><a href="#products">Shop Products</a><a href="#offers">Offers</a><a href="#about">About Us</a><a href="#faq">FAQs</a><a href="#prescription">Prescription Policy</a><a href="#delivery">Orders & Delivery</a><a href="#returns">Returns & Refunds</a><a href="#privacy">Privacy Notice</a><a href="#terms">Terms of Use</a><a href="#disclaimer">Medical Disclaimer</a><a href="#contact">Contact</a></div><div class="footer-bottom"><span>© <span id="year"></span> Sri Venkatarama Medicals & Fancy</span><span>Care with trust · Service with a smile</span></div></div></footer>
 
 <button class="bot-launch" id="botLaunch" type="button" aria-expanded="false">✦ Store Support Bot</button>
 <aside class="bot-panel" id="botPanel" aria-label="Store support assistant">
@@ -410,5 +485,21 @@ onSnapshot(collection(db,"products"),snap=>{
 }
 </script>
  
+<div id="receiptPrint" style="display:none"></div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id); if(!$('addBillItem')) return;
+ let items=[]; const money=n=>'₹'+Number(n||0).toFixed(2);
+ function render(){const body=$('billRows');body.replaceChildren();if(!items.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='No items added.';tr.append(td);body.append(tr);}items.forEach((it,i)=>{const tr=document.createElement('tr');[it.name,it.qty,money(it.price),money(it.qty*it.price)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.textContent='Remove';b.onclick=()=>{items.splice(i,1);render()};td.append(b);tr.append(td);body.append(tr)});$('billTotal').textContent=money(items.reduce((s,x)=>s+x.qty*x.price,0));}
+ $('addBillItem').onclick=()=>{const name=$('billItem').value.trim(),qty=Number($('billQty').value),price=Number($('billPrice').value);if(!name||!Number.isInteger(qty)||qty<1||!Number.isFinite(price)||price<0){alert('Enter item name, valid quantity and unit price.');return}items.push({name,qty,price});$('billItem').value='';$('billQty').value='1';$('billPrice').value='';render()};
+ $('clearBill').onclick=()=>{if(confirm('Clear all items from this bill?')){items=[];render()}};
+ function makeReceipt(){if(!items.length){alert('Add at least one item first.');return null}let n=Number(localStorage.getItem('svm-next-bill-number')||1);const bill='SVM-'+String(n).padStart(5,'0');const total=items.reduce((s,x)=>s+x.qty*x.price,0);const date=new Date().toLocaleString('en-IN');const rows=items.map(x=>`<tr><td>${escapeHtml(x.name)}<br>${x.qty} × ${money(x.price)}</td><td class="r">${money(x.qty*x.price)}</td></tr>`).join('');return {bill,total,html:`<h2>Sri Venkatarama Medicals & Fancy</h2><p style="text-align:center">Balaji Nagar, Nellore</p><p style="text-align:center">Ph: 9502363658</p><hr><p>Bill: ${bill}</p><p>Date: ${date}</p><p>Customer: ${escapeHtml($('billCustomer').value.trim()||'Walk-in')}</p><p>Payment: ${escapeHtml($('billPayment').value)}</p><table><thead><tr><th>Item</th><th class="r">Amount</th></tr></thead><tbody>${rows}</tbody></table><p class="grand">TOTAL: ${money(total)}</p><p style="text-align:center;margin-top:10px">Thank you. Visit again!</p><p style="text-align:center">Computer generated receipt</p>`}}
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function print(){const r=makeReceipt();if(!r)return;const n=Number(localStorage.getItem('svm-next-bill-number')||1);localStorage.setItem('svm-next-bill-number',String(n+1));$('receiptPrint').innerHTML=r.html;$('receiptPrint').style.display='block';window.print();$('receiptPrint').style.display='none'}
+ $('previewBill').onclick=()=>{const r=makeReceipt();if(!r)return;const w=window.open('','_blank','width=420,height=650');if(!w){alert('Allow pop-ups to preview the receipt.');return}w.document.write('<title>Bill '+r.bill+'</title><style>body{font:13px Arial;max-width:300px;margin:20px auto}table{width:100%;border-collapse:collapse}td,th{padding:5px 0;border-bottom:1px dashed #888}.r{text-align:right}.grand{text-align:right;font-weight:bold}</style>'+r.html);w.document.close()};
+ $('printBill').onclick=print;render();
+})();
+</script>
+
 </body>
 </html>
