@@ -350,7 +350,12 @@ onSnapshot(collection(db,"products"),snap=>{
   .map(d=>({id:d.id,...d.data()}))
   .filter(p=>p.active!==false)
   .sort((a,b)=>{
-   const time=v=>v?.toMillis?.() ?? (typeof v==="string" ? Date.parse(v) : 0) ?? 0;
+   const time=v=>{
+    if(v?.toMillis) return v.toMillis();
+    if(typeof v==="string"){const parsed=Date.parse(v);return Number.isFinite(parsed)?parsed:0;}
+    if(typeof v==="number") return v;
+    return 0;
+   };
    return time(b.createdAt)-time(a.createdAt);
   });
  try {
@@ -405,50 +410,5 @@ onSnapshot(collection(db,"products"),snap=>{
 }
 </script>
  
-<script>
-try {
-  const saved = localStorage.getItem("sv-medicals-products");
-  const products = saved ? JSON.parse(saved) : [];
-  const list = document.getElementById("productsList");
-
-  if (list && products.length) {
-    list.replaceChildren();
-
-    const notice = document.createElement("div");
-    notice.className = "empty";
-    notice.textContent = "Saved Products — Offline Ready";
-    list.appendChild(notice);
-
-    products.forEach(p => {
-      const card = document.createElement("article");
-      card.className = "product";
-
-      const body = document.createElement("div");
-      body.className = "pbody";
-
-      const name = document.createElement("h3");
-      name.textContent = p.name || "Product";
-
-      const price = document.createElement("div");
-      price.className = "price";
-      price.textContent = p.price != null
-        ? "₹" + p.price
-        : "Price on request";
-
-      const desc = document.createElement("p");
-      desc.className = "muted";
-      desc.textContent = p.description || p.category || "";
-
-      body.append(name, price, desc);
-      card.appendChild(body);
-      list.appendChild(card);
-    });
-  }
-} catch (error) {
-  console.warn("Offline products unavailable:", error);
-}
-</script>
 </body>
 </html>
-
-</body></html>
